@@ -1,0 +1,251 @@
+/* ====== FONTES (mantidas no topo) ====== */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lemon&display=swap');
+
+/* ====== VARIÁVEIS ====== */
+:root {
+  --laranja-claro: #FF862A;
+  --laranja-escuro: #CB6D43;
+  --fundo-claro: #FAF4F4;
+  --texto: #333333;
+  --branco: #ffffff;
+}
+
+/* ====== AJUSTES GERAIS ====== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html { /* melhora renderização e base de rem */
+  scroll-behavior: smooth;
+}
+
+body {
+  font-size: 1rem;
+  font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Liberation Sans', sans-serif;
+  color: var(--texto);
+  background: #fff;
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ====== HEADER / NAV ====== */
+header {
+  background-color: var(--branco);
+}
+
+a.nav-link,
+.navbar .nav-link {
+  color: var(--laranja-escuro);
+  font-weight: 600;
+}
+
+a.nav-link:hover,
+a.nav-link:focus,
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+  color: var(--laranja-claro);
+  text-decoration: none;
+  outline: none;
+}
+
+/* ====== SEÇÕES ====== */
+section {
+  padding-bottom: 5rem;
+}
+
+/* ====== INÍCIO / HERO ====== */
+.inicio-fundo {
+  /* torna referência para posicionamento absoluto interno */
+  position: relative;             /* <<< CORREÇÃO CRÍTICA */
+  background-image: url('img/crie\ uma\ logo\ para\ um\ site\ inspirado\ no\ ballet.jpg'); /* confirme o caminho */
+  background-size: cover;
+  background-position: right center;
+  border-radius: 120px;
+  width: 50%;
+  min-height: 10rem;              /* mais fluido que 606px */
+  padding: 2.5rem;
+  margin: 0 auto;
+  overflow: hidden;               /* evita overflow da imagem decorativa */
+}
+
+.minha-imagem {
+  width: 120px;   /* diminui a largura */
+  height: auto;   /* mantém a proporção */
+}
+
+/* imagem decorativa à direita, dentro do hero */
+.img-inicio {
+  position: absolute;
+  right: 2rem;
+  bottom: 0;
+  width: 30%;
+  max-width: 120rem;
+  height: auto;
+  z-index: 0;                     /* fica “atrás” do conteúdo */
+}
+
+/* conteúdo à esquerda, acima da imagem */
+.esquerda-conteudo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.botao-inicio {
+  background-color: var(--laranja-claro);
+  border-radius: 30px;
+  border: none;
+  width: 14em;
+  height: 3em;
+  align-content: center;
+  padding: 0 1rem;
+  transition: transform .15s ease, background-color .2s ease;
+}
+
+.botao-inicio:hover,
+.botao-inicio:focus {
+  background-color: #e6741e;
+  transform: translateY(-1px);
+  cursor: pointer;
+  outline: none;
+}
+
+.display-4 {
+  text-shadow: -5px 5px var(--laranja-claro);
+}
+
+/* ====== TROPICÁLIA ====== */
+#tropicalia {
+  position: relative;
+  padding-top: 5rem;
+  margin: 3rem 0;
+  background:
+    url('img/img2.png') top right no-repeat,
+    url('img/flor-esquerda.png') bottom left no-repeat;
+  background-size: 180px 180px;
+}
+
+#tropicalia .container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1; /* fica acima das imagens do background */
+}
+
+/* ====== TÍTULOS ====== */
+h2 {
+  font-family: 'Lemon', system-ui, sans-serif;
+  font-size: clamp(1.8rem, 2.5vw + 1rem, 2.5rem);
+  font-style: normal;
+  color: var(--laranja-claro);
+  margin: 0 0 1rem;
+}
+
+/* ====== GALERIA ====== */
+#galeria {
+  background-color: #FAF4F4;
+}
+
+.fundo-galeria {
+  background: url('img/flor-bottom-direita.png') bottom right no-repeat;
+  background-size: 180px 180px;
+}
+
+/* ====== CONTATO ====== */
+#contato {
+  background-image: url('img/4965007.jpg'); /* confirme o caminho */
+  background-size: cover;
+  background-position: center;
+  padding: 4rem 0;
+}
+
+.formulario {
+  background-color: var(--branco);
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, .1);
+  font-weight: 700;
+}
+
+.formulario button {
+  background-color: var(--laranja-escuro);
+  border: none;
+  font-weight: 700;
+}
+
+.formulario button:hover,
+.formulario button:focus {
+  filter: brightness(1.05);
+  outline: none;
+}
+
+/* sobrescreve bootstrap sem !important, via especificidade e estados */
+.form-control,
+.form-control:focus {
+  background-color: #F1EDEF;
+  border-color: #e0d8db;
+  box-shadow: none;
+  color: var(--texto);
+}
+
+/* ====== RESPONSIVIDADE ====== */
+@media (max-width: 1200px) {
+  .inicio-fundo {
+    border-radius: 48px;
+    padding: 2rem;
+  }
+  .img-inicio {
+    right: 1.5rem;
+    width: 50%;
+  }
+}
+
+@media (max-width: 992px) {
+  .inicio-fundo {
+    border-radius: 32px;
+    padding: 1.5rem;
+    min-height: 34rem;
+  }
+  .img-inicio {
+    position: relative; /* não mais absoluta no tablet/celular */
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: 28rem;
+    margin: 1rem auto 0;
+    z-index: 0;
+  }
+  .esquerda-conteudo {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 576px) {
+  section {
+    padding-bottom: 3.5rem;
+  }
+  .inicio-fundo {
+    padding: 1rem;
+    min-height: 28rem;
+    border-radius: 20px;
+  }
+  .display-4 {
+    text-shadow: -3px 3px var(--laranja-claro);
+  }
+  #tropicalia {
+    background-size: 110px 110px, 110px 110px;
+    margin: 2rem 0;
+  }
+}
